@@ -17,8 +17,9 @@ font = pygame.font.Font(None, 48)                  # Default font, size 48, used
 clock = pygame.time.Clock()                        # Controls how fast the game loop runs
 
 # Load the two images the game needs.
-click_img = pygame.image.load("cookie.png")
+click_img = pygame.image.load("pete.png")
 logo_img = pygame.image.load("Store.png")
+click_img = pygame.transform.scale(click_img, (100, 100))
 
 # A "rect" is a rectangle that holds the position and size of an image.
 # We use rects to know where to draw images and to detect mouse clicks.
@@ -29,6 +30,7 @@ logo_rect = logo_img.get_rect(topleft=(180, 540))    # Logo sits below the text
 score = 0     # How many points the player has earned
 ppc = 1       # Points Per Click, how much each click of Pete is worth
 cost = 100    # How much the next upgrade costs
+scale_factor = 1.0
 
 # === MAIN GAME LOOP ===
 # This loop runs over and over until the player closes the window.
@@ -49,8 +51,12 @@ while running:
 
             # Did the player click on the logo AND have enough score to afford it?
             if logo_rect.collidepoint(event.pos) and score >= cost:
+                scale_factor *= 1.05
                 score = score - cost               # Pay the cost
                 ppc = ppc + 1                      # Each click is now worth one more point
+                new_width = int(click_img.get_width() * scale_factor)
+                new_height = int(click_img.get_height() * scale_factor)
+                click_img = pygame.transform.scale(click_img, (new_width, new_height))
                 cost = int(cost * 1.5)             # Next upgrade costs 50 percent more
 
     # --- Draw everything to the screen ---
